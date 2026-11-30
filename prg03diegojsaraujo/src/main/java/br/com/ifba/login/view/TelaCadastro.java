@@ -13,6 +13,7 @@ import javax.swing.BorderFactory;
 import javax.swing.JOptionPane;
 import javax.swing.border.Border;
 import java.util.Arrays;
+import br.com.ifba.usuario.service.UsuarioService;
 
 /**
  *
@@ -20,6 +21,7 @@ import java.util.Arrays;
  */
 public class TelaCadastro extends javax.swing.JFrame {
     
+    private final UsuarioService usuarioService = new UsuarioService(new RepositorioUsuarioEmMemoria());
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(TelaCadastro.class.getName());
 
     /**
@@ -360,8 +362,7 @@ public class TelaCadastro extends javax.swing.JFrame {
         novoUsuario.setLogin(txtLogin.getText());
         novoUsuario.setSenha(String.valueOf(txtSenha.getPassword()));
         
-        RepositorioUsuarioEmMemoria listaUsuarios = new RepositorioUsuarioEmMemoria();
-        listaUsuarios.cadastrar(novoUsuario);
+        usuarioService.cadastrar(novoUsuario);
         
         //manda a mensagem que deu certo e fecha a janela.
         JOptionPane.showMessageDialog(null, "Usuario " + txtNome.getText()+ " cadastrado com sucesso!");
