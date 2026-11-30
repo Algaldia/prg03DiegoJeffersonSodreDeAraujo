@@ -372,3 +372,9 @@ private void btnCriarContaActionPerformed(java.awt.event.ActionEvent evt) {
         TelaCadastro.this.dispose();
     } 
 ```
+
+Task 05 — Comentário desnecessário
+- Arquivo: TelaProduto.java
+- Método: buscarProdutos()
+- Alteração: removido o comentário // Adiciona os resultados na tabela.
+- Justificativa: o comentário apenas repetia o que o método modelo.addRow() já expressava claramente. A remoção melhora a legibilidade e evita documentação redundante.

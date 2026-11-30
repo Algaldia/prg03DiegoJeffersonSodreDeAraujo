@@ -60,7 +60,6 @@ public class TelaProduto extends javax.swing.JFrame {
                 produtos = produtoController.findByNome(texto);
             }
 
-            // Adiciona os resultados na tabela.
             for (Produto produto : produtos) {
 
                 modelo.addRow(new Object[]{
@@ -118,14 +117,18 @@ public class TelaProduto extends javax.swing.JFrame {
             .setCellRenderer(new BotaoRenderer());
 
         tblProdutos.getColumnModel().getColumn(7)
-        .setCellEditor(new BotaoEditor(tblProdutos, "Remover", produtoController));
+            .setCellEditor(
+                    new BotaoEditor(tblProdutos, "Remover", produtoController)
+        );
 
-        // Coluna 7: Editar
+    // Coluna 8: Editar
         tblProdutos.getColumnModel().getColumn(8)
             .setCellRenderer(new BotaoRenderer());
 
         tblProdutos.getColumnModel().getColumn(8)
-        .setCellEditor(new BotaoEditor(tblProdutos, "Editar", produtoController));
+            .setCellEditor(
+                    new BotaoEditor(tblProdutos, "Editar", produtoController)
+        );
     }
     /**
      * This method is called from within the constructor to initialize the form.
@@ -137,8 +140,8 @@ public class TelaProduto extends javax.swing.JFrame {
     private void initComponents() {
 
         txtBuscar = new javax.swing.JTextField();
-        jButton1 = new javax.swing.JButton();
-        jScrollPane1 = new javax.swing.JScrollPane();
+        btnNovoProduto = new javax.swing.JButton();
+        scrollProdutos = new javax.swing.JScrollPane();
         tblProdutos = new javax.swing.JTable();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -153,8 +156,8 @@ public class TelaProduto extends javax.swing.JFrame {
         });
         txtBuscar.addActionListener(this::txtBuscarActionPerformed);
 
-        jButton1.setText("+");
-        jButton1.addActionListener(this::jButton1ActionPerformed);
+        btnNovoProduto.setText("+");
+        btnNovoProduto.addActionListener(this::btnNovoProdutoActionPerformed);
 
         tblProdutos.setFont(new java.awt.Font("sansserif", 0, 18)); // NOI18N
         tblProdutos.setModel(new javax.swing.table.DefaultTableModel(
@@ -166,7 +169,7 @@ public class TelaProduto extends javax.swing.JFrame {
             }
         ));
         tblProdutos.setRowHeight(30);
-        jScrollPane1.setViewportView(tblProdutos);
+        scrollProdutos.setViewportView(tblProdutos);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -175,11 +178,11 @@ public class TelaProduto extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addGap(60, 60, 60)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 1208, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(scrollProdutos, javax.swing.GroupLayout.PREFERRED_SIZE, 1208, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(txtBuscar, javax.swing.GroupLayout.PREFERRED_SIZE, 198, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(338, 338, 338)
-                        .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(btnNovoProduto, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap(46, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
@@ -188,9 +191,9 @@ public class TelaProduto extends javax.swing.JFrame {
                 .addGap(34, 34, 34)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(txtBuscar, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(btnNovoProduto, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(49, 49, 49)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 674, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(scrollProdutos, javax.swing.GroupLayout.PREFERRED_SIZE, 674, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(52, Short.MAX_VALUE))
         );
 
@@ -203,7 +206,7 @@ public class TelaProduto extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_txtBuscarActionPerformed
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+    private void btnNovoProdutoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNovoProdutoActionPerformed
         CadastroProduto cadastro = new CadastroProduto(0, null, produtoController);
 
         cadastro.addWindowListener(new java.awt.event.WindowAdapter() {
@@ -215,7 +218,7 @@ public class TelaProduto extends javax.swing.JFrame {
 
         cadastro.setLocationRelativeTo(null);
         cadastro.setVisible(true);
-    }//GEN-LAST:event_jButton1ActionPerformed
+    }//GEN-LAST:event_btnNovoProdutoActionPerformed
 
     private void txtBuscarInputMethodTextChanged(java.awt.event.InputMethodEvent evt) {//GEN-FIRST:event_txtBuscarInputMethodTextChanged
             
@@ -223,142 +226,9 @@ public class TelaProduto extends javax.swing.JFrame {
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
-    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JButton btnNovoProduto;
+    private javax.swing.JScrollPane scrollProdutos;
     private javax.swing.JTable tblProdutos;
     private javax.swing.JTextField txtBuscar;
     // End of variables declaration//GEN-END:variables
 }
-
-class BotaoRenderer extends JButton
-        implements TableCellRenderer {
-
-    public BotaoRenderer() {
-        setOpaque(true);
-    }
-
-    @Override
-    public Component getTableCellRendererComponent(
-            JTable tabela, Object valor,
-            boolean selecionado, boolean foco,
-            int linha, int coluna) {
-
-        setText(valor == null ? "" : valor.toString());
-        return this;
-    }
-}
-
-class BotaoEditor extends AbstractCellEditor
-        implements TableCellEditor {
-
-    private final JButton botao;
-    private final JTable tabela;
-    private final String acao;
-    private int linha;
-    private final ProdutoIController produtoController;
-
-    public BotaoEditor(JTable tabela, String acao, ProdutoIController produtoController) {
-        this.tabela = tabela;
-        this.acao = acao;
-        this.produtoController = produtoController;
-
-        this.botao = new JButton(acao);
-
-        botao.addActionListener(e -> {
-
-            int linhaModelo = tabela.convertRowIndexToModel(linha);
-
-            Object valorCodigo = tabela.getModel().getValueAt(linhaModelo, 0);
-            Long codigo = Long.valueOf(valorCodigo.toString());
-
-            if (acao.equals("Remover")) {
-
-                int resposta = JOptionPane.showConfirmDialog(
-                    tabela,
-                    "Deseja remover este produto?",
-                    "Confirmar remoção",
-                    JOptionPane.YES_NO_OPTION
-                );
-
-                if (resposta == JOptionPane.YES_OPTION) {
-                    try {
-                        Produto produto = produtoController.findById(codigo);
-
-                        if (produto != null) {
-                            produtoController.delete(produto);
-                            ((DefaultTableModel) tabela.getModel()).removeRow(linhaModelo);
-
-                            JOptionPane.showMessageDialog(
-                                tabela,
-                                "Produto removido com sucesso!"
-                            );
-                        }
-
-                    } catch (Exception ex) {
-                        JOptionPane.showMessageDialog(
-                            tabela,
-                            "Erro ao remover produto: " + ex.getMessage()
-                        );
-                    }
-                }
-
-            } else if (acao.equals("Editar")) {
-
-                try {
-                    Produto produto = produtoController.findById(codigo);
-
-                    if (produto != null) {
-
-                        CadastroProduto cadastro = new CadastroProduto(1, produto, produtoController);
-
-                        cadastro.addWindowListener(
-                            new java.awt.event.WindowAdapter() {
-                                @Override
-                                public void windowClosed(
-                                        java.awt.event.WindowEvent e) {
-
-                                    // Atualiza a tabela após a edição.
-                                    ((TelaProduto) tabela.getTopLevelAncestor())
-                                            .buscarProdutos();
-                                }
-                            }
-                        );
-
-                        cadastro.setLocationRelativeTo(null);
-                        cadastro.setVisible(true);
-
-                    } else {
-                        JOptionPane.showMessageDialog(
-                                tabela,
-                                "Produto não encontrado."
-                        );
-                    }
-
-                } catch (Exception ex) {
-                    JOptionPane.showMessageDialog(
-                            tabela,
-                            "Erro ao buscar produto: " + ex.getMessage()
-                    );
-                }
-            }
-
-            fireEditingStopped();
-        });
-    }
-
-    @Override
-    public Component getTableCellEditorComponent(
-            JTable tabela, Object valor,
-            boolean selecionado, int linha, int coluna) {
-
-        this.linha = linha;
-        botao.setText(acao);
-        return botao;
-    }
-
-    @Override
-    public Object getCellEditorValue() {
-        return acao;
-    }
-}
-
